@@ -14,25 +14,25 @@ CamScanner bản mới dùng thêm các endpoint/field khác bản cũ:
 **Cài bản v2.0:**
 
 ```
-https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/refs/heads/main/CamScannerPremium-v2.module
+https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/main/CamScannerPremium-v2.module
 ```
 
 Link cài trực tiếp:
 
 ```
-shadowrocket://install?module=https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/refs/heads/main/CamScannerPremium-v2.module
+shadowrocket://install?module=https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/main/CamScannerPremium-v2.module
 ```
 
 Conf riêng v2.0:
 
 ```
-https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/refs/heads/main/CamScannerPremium-v2.conf
+https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/main/CamScannerPremium-v2.conf
 ```
 
 Script remote:
 
 ```
-https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/refs/heads/main/scripts/camscanner-v2.js?v=2.0
+https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/main/scripts/camscanner-v2.js?v=2.0
 ```
 
 **Lưu ý quan trọng khi test v2.0:**
