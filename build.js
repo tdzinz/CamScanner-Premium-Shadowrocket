@@ -5,6 +5,23 @@ const fs = require("fs");
 const path = require("path");
 
 const dir = __dirname;
+
+// Bỏ comment thường (# ...) và dòng trống đầu file, giữ metadata #!...
+// để dòng đầu tiên của module/conf luôn là #!name=...
+function cleanOutput(text) {
+  let lines = String(text).replace(/^\uFEFF/, "").split(/\r?\n/);
+  lines = lines.filter(l => !/^\s*#(?!\!)/.test(l));
+  while (lines.length && lines[0].trim() === "") lines.shift();
+  const out = [];
+  let blank = 0;
+  for (const l of lines) {
+    if (l.trim() === "") { if (blank >= 1) continue; blank++; out.push(""); }
+    else { blank = 0; out.push(l); }
+  }
+  while (out.length && out[out.length - 1].trim() === "") out.pop();
+  return out.join("\n") + "\n";
+}
+
 const js = fs.readFileSync(path.join(dir, "camscanner.js"), "utf8");
 
 const RAW_BASE = "https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/refs/heads/main";
@@ -66,9 +83,12 @@ enable = true
 hostname = ${HOSTS}
 `;
 
-fs.writeFileSync(path.join(dir, "CamScannerPremium.module"), MODULE, "utf8");
-fs.writeFileSync(path.join(dir, "CamScannerPremium.conf"), CONF, "utf8");
+const MODULE_OUT = cleanOutput(MODULE);
+const CONF_OUT = cleanOutput(CONF);
+if (!MODULE_OUT.startsWith("#!name=") || !CONF_OUT.startsWith("#!name=")) throw new Error("First line must be #!name");
+fs.writeFileSync(path.join(dir, "CamScannerPremium.module"), MODULE_OUT, "utf8");
+fs.writeFileSync(path.join(dir, "CamScannerPremium.conf"), CONF_OUT, "utf8");
 
-console.log(`OK: CamScannerPremium.module ${Buffer.byteLength(MODULE)} bytes`);
-console.log(`OK: CamScannerPremium.conf ${Buffer.byteLength(CONF)} bytes`);
+console.log(`OK: CamScannerPremium.module ${Buffer.byteLength(MODULE_OUT)} bytes`);
+console.log(`OK: CamScannerPremium.conf ${Buffer.byteLength(CONF_OUT)} bytes`);
 console.log(`camscanner.js ${js.length} chars`);
