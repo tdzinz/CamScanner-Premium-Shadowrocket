@@ -1,0 +1,11 @@
+#!name=CamScanner Premium v2.1
+#!desc=v2.1: CamScanner Premium/SVIP 2099 + query_property cu + queryProperty moi + getPrivilegeItem + quet quota/balance (balance, remain*, left*, free*, quota*, credit*, point*, used*) tren *.intsig.net/*.camscanner.com. Can HTTPS Decryption + CA; tat QUIC/HTTP3.
+#!author=tdzinz
+#!version=2.1
+#!date=2026-12-23
+
+[Script]
+CamScanner Premium v2.1 = type=http-response, pattern=^https?:\/\/.*\.(intsig\.net|camscanner\.com)\/, requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/main/scripts/camscanner-v21.js?v=2.1
+
+[MITM]
+hostname = %APPEND% *.intsig.net, *.camscanner.com, api.intsig.net, api-cs.intsig.net, api-cs-cn.intsig.net, api-cn.intsig.net
