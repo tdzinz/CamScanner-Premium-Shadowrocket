@@ -2,7 +2,49 @@
 
 Mở khóa **CamScanner Premium/SVIP** trên iOS bằng Shadowrocket: giả response `purchase/cs/query_property` thành gói Premium còn hạn tới 2099.
 
-## Link dùng ngay
+## Bản v2.0 (khuyên dùng) — hỗ trợ endpoint mới `/queryProperty` + `/getPrivilegeItem` + `*.intsig.net` / `*.camscanner.com`
+
+CamScanner bản mới dùng thêm các endpoint/field khác bản cũ:
+
+- `/purchase/cs/query_property` (cũ) → `data.psnl_vip_property` + các ví (`fax_balance`, `points`, `pdfword_balance`, `bookmode_balance`, `ocr_balance`...).
+- `/queryProperty` (mới) → `data.ar_property.psnl_vip_property`.
+- `/getPrivilegeItem` (mới) → `data.data` gồm `document`, `transfer`, `other`, `scaner`, `pure` với `balance = -1` hoặc `99999`.
+- Host có thể là `api-cs-cn.intsig.net`, host khác thuộc `*.intsig.net` hoặc `*.camscanner.com` — bản v1 chỉ MITM `api.intsig.net` / `api-cs.intsig.net` nên bỏ sót.
+
+**Cài bản v2.0:**
+
+```
+https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/refs/heads/main/CamScannerPremium-v2.module
+```
+
+Link cài trực tiếp:
+
+```
+shadowrocket://install?module=https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/refs/heads/main/CamScannerPremium-v2.module
+```
+
+Conf riêng v2.0:
+
+```
+https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/refs/heads/main/CamScannerPremium-v2.conf
+```
+
+Script remote:
+
+```
+https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/refs/heads/main/scripts/camscanner-v2.js?v=2.0
+```
+
+**Lưu ý quan trọng khi test v2.0:**
+
+1. Xoá/tắt module CamScanner v1 cũ (chỉ giữ một bản v2).
+2. Bật HTTPS Decryption + CA tin cậy; Global Routing = Config.
+3. **Tắt QUIC/HTTP3** (hoặc chặn UDP 443 cho `intsig.net`, `camscanner.com`) để app không đi QUIC vòng qua MITM.
+4. Tắt hẳn CamScanner rồi mở lại; vào Tài khoản/Settings xem Premium/SVIP.
+
+---
+
+## Link dùng ngay (bản v1.0 cũ)
 
 | Thứ | Link raw |
 |---|---|

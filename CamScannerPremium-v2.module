@@ -1,0 +1,11 @@
+#!name=CamScanner Premium v2
+#!desc=v2.0: mo CamScanner Premium/SVIP het han 2099 + query_property cu, queryProperty moi (ar_property) + getPrivilegeItem + tang vi so du. Ho tro *.intsig.net va *.camscanner.com. Can HTTPS Decryption + CA tin cay; tat QUIC/HTTP3 cho intsig.net.
+#!author=tdzinz
+#!version=2.0
+#!date=2026-12-23
+
+[Script]
+CamScanner Premium v2 = type=http-response, pattern=^https?:\/\/.*\.(intsig\.net|camscanner\.com)\/, requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/tdzinz/CamScanner-Premium-Shadowrocket/refs/heads/main/scripts/camscanner-v2.js?v=2.0
+
+[MITM]
+hostname = %APPEND% *.intsig.net, *.camscanner.com, api.intsig.net, api-cs.intsig.net, api-cs-cn.intsig.net
